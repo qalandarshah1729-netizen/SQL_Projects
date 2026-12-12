@@ -7,4 +7,8 @@ CREATE TABLE students (
 INSERT INTO students
 VALUES (1, 'Ali', 22);
 
+<<<<<<< HEAD
 SELECT * FROM students;
+=======
+SELECT * FROM students;
+>>>>>>> origin/main
