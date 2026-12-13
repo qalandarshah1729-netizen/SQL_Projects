@@ -1,23 +1,68 @@
--- Employee Management System
 
--- Display all employees
-SELECT * FROM employees;
+-- =================================================
+-- PROJECT: Employee Management System
+-- DATABASE: company_db
+-- DESCRIPTION: Employee records, salary analysis,
+-- department analysis and aggregate functions.
+-- =================================================
 
--- Find IT employees
+-- 1. Display all employees
+SELECT *
+FROM employees;
+
+-- 2. Find employees working in IT
 SELECT *
 FROM employees
 WHERE department = 'IT';
 
--- Find employees earning more than 45000
+-- 3. Find employees earning more than 45000
 SELECT *
 FROM employees
 WHERE salary > 45000;
 
--- Sort employees by salary
+-- 4. Sort employees by salary (Highest first)
 SELECT *
 FROM employees
 ORDER BY salary DESC;
 
--- Count total employees
+-- 5. Count total employees
 SELECT COUNT(*) AS total_employees
 FROM employees;
+
+-- 6. Calculate average salary
+SELECT AVG(salary) AS average_salary
+FROM employees;
+
+-- 7. Find highest salary
+SELECT MAX(salary) AS highest_salary
+FROM employees;
+
+-- 8. Find lowest salary
+SELECT MIN(salary) AS lowest_salary
+FROM employees;
+
+-- 9. Calculate total salary expenditure
+SELECT SUM(salary) AS total_salary
+FROM employees;
+
+-- 10. Count employees in each department
+SELECT department, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department;
+
+-- 11. Calculate average salary by department
+SELECT department, AVG(salary) AS average_salary
+FROM employees
+GROUP BY department;
+
+-- 12. Show departments with average salary above 45000
+SELECT department, AVG(salary) AS average_salary
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 45000;
+
+-- 13. Find the highest-paid employee
+SELECT *
+FROM employees
+ORDER BY salary DESC
+LIMIT 1;
