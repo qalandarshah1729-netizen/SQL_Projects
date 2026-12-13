@@ -247,7 +247,7 @@ CREATE TABLE Applicants (
     age INT CHECK (age >= 18)
 );
 
-CREATE TABLE Employees (
+CREATE TABLE EmployeeDefaultsDemo(
     employee_id INT PRIMARY KEY,
     city VARCHAR(50) DEFAULT 'Rawalpindi'
 );
